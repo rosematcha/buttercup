@@ -117,6 +117,8 @@ jobs:
             build/team/view.asset.php
             build/team-member/index.asset.php
             build/team-member/view.asset.php
+            build/timeline/index.asset.php
+            build/timeline-entry/index.asset.php
 
   php-integration:
     name: PHP Integration Tests
