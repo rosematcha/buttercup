@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Buttercup
  * Plugin URI:        https://github.com/rosematcha/buttercup/
- * Description:       Custom blocks for Reese's sites.
+ * Description:       Gutenberg blocks (rows, team, timeline, tag showcase, homepage feed) plus an events post type with iCal and Facebook Page import.
  * Version:           1.0.0
  * Author:            Reese Lundquist
  * Author URI:        https://rosematcha.com/

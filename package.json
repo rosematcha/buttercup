@@ -1,7 +1,8 @@
 {
 	"name": "buttercup",
 	"version": "1.0.0",
-	"description": "",
+	"description": "Gutenberg blocks (rows, team, timeline, tag showcase, homepage feed) plus an events post type with iCal and Facebook Page import.",
+	"author": "Reese Lundquist",
 	"main": "index.js",
 	"files": [
 		"buttercup.php",
@@ -30,8 +31,13 @@
 		"type": "git",
 		"url": "git+https://github.com/rosematcha/buttercup.git"
 	},
-	"keywords": [],
-	"author": "",
+	"keywords": [
+		"wordpress",
+		"wordpress-plugin",
+		"gutenberg",
+		"blocks",
+		"events"
+	],
 	"license": "Unlicense",
 	"bugs": {
 		"url": "https://github.com/rosematcha/buttercup/issues"
