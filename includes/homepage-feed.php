@@ -472,7 +472,12 @@ function buttercup_homepage_feed_render_hero_item( $post, $thumbnail_pair, $is_m
 	$html .= '<a class="buttercup-homepage-feed__hero-link" href="' . esc_url( $link ) . '" aria-label="' . esc_attr( $title ) . '">';
 	$html .= '<picture class="buttercup-homepage-feed__picture">';
 	if ( '' !== $desktop_url ) {
-		$html .= '<source media="(min-width: 1024px)" srcset="' . esc_attr( buttercup_homepage_feed_get_srcset( $desktop_data ) ) . '" sizes="100vw">';
+		$html .= '<source media="(min-width: 1024px)" srcset="' . esc_attr( buttercup_homepage_feed_get_srcset( $desktop_data ) ) . '" sizes="100vw"';
+		if ( ! empty( $desktop_data['width'] ) && ! empty( $desktop_data['height'] ) ) {
+			// Desktop art can have a different shape than the mobile image, so give the source its own dimensions.
+			$html .= ' width="' . esc_attr( intval( $desktop_data['width'] ) ) . '" height="' . esc_attr( intval( $desktop_data['height'] ) ) . '"';
+		}
+		$html .= '>';
 	}
 	$html .= '<img class="buttercup-homepage-feed__hero-image" loading="lazy" decoding="async" src="' . esc_url( $mobile_url ) . '" srcset="' . esc_attr( buttercup_homepage_feed_get_srcset( $mobile_data ) ) . '" sizes="100vw" alt="' . esc_attr( $alt ) . '"';
 	if ( ! empty( $mobile['width'] ) && ! empty( $mobile['height'] ) ) {

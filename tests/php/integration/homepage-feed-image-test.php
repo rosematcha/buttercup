@@ -42,6 +42,18 @@ class Buttercup_Homepage_Feed_Image_Test extends WP_UnitTestCase
 		$this->assertMatchesRegularExpression('/<img [^>]*srcset="[^"]*300w[^"]*" sizes="100vw"/', $html);
 	}
 
+	public function test_desktop_source_keeps_its_own_dimensions(): void
+	{
+		$mobile_id = self::factory()->attachment->create_upload_object(DIR_TESTDATA . '/images/test-image.png', $this->post_id);
+		update_post_meta($this->post_id, 'buttercup_home_mobile_image_id', $mobile_id);
+		$mobile = wp_get_attachment_image_src($mobile_id, 'full');
+
+		$html = $this->render_hero();
+
+		$this->assertMatchesRegularExpression('/<source [^>]* width="640" height="480"/', $html);
+		$this->assertMatchesRegularExpression('/<img [^>]* width="' . $mobile[1] . '" height="' . $mobile[2] . '"/', $html);
+	}
+
 	public function test_hero_falls_back_to_single_url_without_generated_sizes(): void
 	{
 		wp_update_attachment_metadata($this->attachment_id, ['width' => 640, 'height' => 480, 'file' => get_post_meta($this->attachment_id, '_wp_attached_file', true)]);
