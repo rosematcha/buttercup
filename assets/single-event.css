@@ -185,16 +185,25 @@
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
+	gap: 16px;
 	padding-top: 16px;
 }
 
+/* Each side takes half the row so long titles truncate instead of colliding. */
+.buttercup-single-event__nav-prev,
+.buttercup-single-event__nav-next {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
 .buttercup-single-event__nav a {
+	display: block;
+	padding-block: 0.75em;
 	color: #141827;
 	text-decoration: none;
 	font-size: 0.9em;
 	font-weight: 500;
 	transition: color 0.15s ease;
-	max-width: 45%;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
