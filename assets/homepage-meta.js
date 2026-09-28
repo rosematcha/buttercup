@@ -1,6 +1,21 @@
-/* global jQuery */
+/* global jQuery, buttercupHomepageMetaL10n */
 ( function ( $ ) {
 	const frames = new Map();
+	const l10n =
+		typeof buttercupHomepageMetaL10n === 'object' &&
+		buttercupHomepageMetaL10n
+			? buttercupHomepageMetaL10n
+			: {};
+
+	function format( template, values ) {
+		if ( ! template ) {
+			return '';
+		}
+		return template.replace( /%(\d+)\$[sd]/g, function ( _, idx ) {
+			const i = parseInt( idx, 10 ) - 1;
+			return values[ i ] !== undefined ? values[ i ] : '';
+		} );
+	}
 
 	function ratioWarnings(
 		label,
@@ -17,7 +32,13 @@
 
 		if ( width < minWidth || height < minHeight ) {
 			warnings.push(
-				`${ label } image is ${ width }x${ height }. Suggested minimum is ${ minWidth }x${ minHeight }.`
+				format( l10n.sizeWarning || '', [
+					label,
+					width,
+					height,
+					minWidth,
+					minHeight,
+				] )
 			);
 		}
 
@@ -25,9 +46,11 @@
 		const diff = Math.abs( ratio - targetRatio ) / targetRatio;
 		if ( diff > 0.07 ) {
 			warnings.push(
-				`${ label } image ratio is about ${ ratio.toFixed(
-					2
-				) }:1. Suggested ratio is ${ targetRatio.toFixed( 2 ) }:1.`
+				format( l10n.ratioWarning || '', [
+					label,
+					ratio.toFixed( 2 ),
+					targetRatio.toFixed( 2 ),
+				] )
 			);
 		}
 
@@ -44,7 +67,7 @@
 
 		if ( ! media ) {
 			$id.val( '' );
-			$preview.html( '<em>No image selected.</em>' );
+			$preview.html( $( '<em/>' ).text( l10n.noImageSelected || '' ) );
 			$clear.hide();
 			$dimensions.empty();
 			return;
@@ -58,12 +81,16 @@
 		const height = Number( media.height || 0 );
 
 		$id.val( media.id || '' );
-		$preview.html(
-			`<img src="${ imageUrl }" alt="" style="max-width:100%;height:auto;">`
+		$preview.empty().append(
+			$( '<img/>' ).attr( {
+				src: imageUrl,
+				alt: '',
+				style: 'max-width:100%;height:auto;',
+			} )
 		);
 		$clear.show();
 
-		const label = String( $field.data( 'label' ) || 'Selected' );
+		const label = String( $field.data( 'label' ) || '' );
 		const targetRatio = Number( $field.data( 'targetRatio' ) || 0 );
 		const minWidth = Number( $field.data( 'minWidth' ) || 0 );
 		const minHeight = Number( $field.data( 'minHeight' ) || 0 );
@@ -79,7 +106,10 @@
 		$dimensions.empty();
 		warnings.forEach( ( warning ) => {
 			$dimensions.append(
-				`<p class="description" style="color:#b45309;">${ warning }</p>`
+				$( '<p/>' )
+					.addClass( 'description' )
+					.css( 'color', '#b45309' )
+					.text( warning )
 			);
 		} );
 	}
@@ -96,8 +126,8 @@
 		}
 
 		const frame = wp.media( {
-			title: 'Select image',
-			button: { text: 'Use image' },
+			title: l10n.frameTitle || '',
+			button: { text: l10n.frameButton || '' },
 			multiple: false,
 			library: { type: 'image' },
 		} );

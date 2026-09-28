@@ -511,7 +511,7 @@ function buttercup_feed_section_render() {
  */
 function buttercup_feed_cta_label_render() {
 	$value = get_option( 'buttercup_feed_cta_label', '' );
-	echo '<input type="text" name="buttercup_feed_cta_label" value="' . esc_attr( $value ) . '" class="regular-text" placeholder="Read More" />';
+	echo '<input type="text" name="buttercup_feed_cta_label" value="' . esc_attr( $value ) . '" class="regular-text" placeholder="' . esc_attr__( 'Read More', 'buttercup' ) . '" />';
 	echo '<p class="description">' . esc_html__( 'Default call-to-action button text. Leave blank for "Read More".', 'buttercup' ) . '</p>';
 }
 
@@ -547,7 +547,7 @@ function buttercup_showcase_section_render() {
  */
 function buttercup_showcase_button_label_render() {
 	$value = get_option( 'buttercup_showcase_button_label', '' );
-	echo '<input type="text" name="buttercup_showcase_button_label" value="' . esc_attr( $value ) . '" class="regular-text" placeholder="Read More" />';
+	echo '<input type="text" name="buttercup_showcase_button_label" value="' . esc_attr( $value ) . '" class="regular-text" placeholder="' . esc_attr__( 'Read More', 'buttercup' ) . '" />';
 	echo '<p class="description">' . esc_html__( 'Default button text for showcase cards. Leave blank for "Read More".', 'buttercup' ) . '</p>';
 }
 

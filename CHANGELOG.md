@@ -12,6 +12,9 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 - Suppressed Plugin Checker warnings for intentional `meta_query`/`meta_key`/`tax_query`/`post__not_in` usage in events and tag-showcase queries with inline `phpcs:ignore` annotations explaining the rationale.
 
+### Changed
+- Homepage image picker messages and the feed/showcase "Read More" placeholders are now translatable.
+
 ## [1.0.0]
 
 ### Added

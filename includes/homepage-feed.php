@@ -1071,6 +1071,19 @@ function buttercup_enqueue_homepage_feed_meta_assets( $hook ) {
 			filemtime( $script_path ),
 			true
 		);
+		wp_localize_script(
+			'buttercup-homepage-meta',
+			'buttercupHomepageMetaL10n',
+			array(
+				'noImageSelected' => __( 'No image selected.', 'buttercup' ),
+				'frameTitle'      => __( 'Select image', 'buttercup' ),
+				'frameButton'     => __( 'Use image', 'buttercup' ),
+				/* translators: 1: image label, 2: image width, 3: image height, 4: minimum width, 5: minimum height */
+				'sizeWarning'     => __( '%1$s image is %2$dx%3$d. Suggested minimum is %4$dx%5$d.', 'buttercup' ),
+				/* translators: 1: image label, 2: actual ratio, 3: target ratio */
+				'ratioWarning'    => __( '%1$s image ratio is about %2$s:1. Suggested ratio is %3$s:1.', 'buttercup' ),
+			)
+		);
 	}
 }
 add_action( 'admin_enqueue_scripts', 'buttercup_enqueue_homepage_feed_meta_assets' );
