@@ -1,0 +1,73 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "buttercup/timeline-entry",
+	"version": "1.0.0",
+	"title": "Timeline Entry",
+	"category": "widgets",
+	"icon": "marker",
+	"description": "A single entry on a Buttercup timeline.",
+	"supports": {
+		"html": false,
+		"inserter": false,
+		"reusable": false
+	},
+	"parent": [ "buttercup/timeline" ],
+	"textdomain": "buttercup",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"usesContext": [
+		"buttercup/timelineSide",
+		"buttercup/timelineStyle",
+		"buttercup/timelineDatePosition",
+		"buttercup/timelineConnector",
+		"buttercup/timelineImageEdgeToEdge",
+		"buttercup/timelineHeadingLevel"
+	],
+	"attributes": {
+		"dateLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"imageAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"imageWidth": {
+			"type": "number",
+			"default": 0
+		},
+		"imageHeight": {
+			"type": "number",
+			"default": 0
+		},
+		"images": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		},
+		"marker": {
+			"type": "string",
+			"default": "dot"
+		},
+		"isCurrent": {
+			"type": "boolean",
+			"default": false
+		}
+	}
+}

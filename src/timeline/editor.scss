@@ -1,0 +1,81 @@
+/**
+ * Buttercup Timeline — editor styles (timeline-level only).
+ *
+ * Goal: editor renders identical to frontend. The frontend's flex-column
+ * parent stacks entries naturally; in the editor we use `display: contents`
+ * on Gutenberg's inner-blocks wrappers so the entries (and the custom
+ * appender) become direct flex children of the timeline.
+ *
+ * Entry-level affordances (image picker, hover controls) live in
+ * src/timeline-entry/editor.scss.
+ */
+
+.wp-block-buttercup-timeline {
+
+	// Flatten Gutenberg's inner-blocks wrappers so .buttercup-timeline's
+	// flex column reaches the entries directly.
+	> .block-editor-inner-blocks,
+	> .block-editor-inner-blocks > .block-editor-block-list__layout {
+		display: contents;
+	}
+
+	// The appender wrapper is a full-width flex item, sized via flex's
+	// default `align-items: stretch`. Override Gutenberg's `.wp-block`
+	// max-width so it doesn't shrinkwrap.
+	.block-list-appender,
+	.block-list-appender.wp-block {
+		display: block;
+		width: 100%;
+		max-width: none;
+		margin: 0;
+	}
+}
+
+// Bump entry specificity so Gutenberg's layout classes (.is-layout-flow,
+// .wp-block, .block-editor-block-list__block) can't flatten our grid.
+.wp-block-buttercup-timeline-entry.buttercup-timeline-entry {
+	display: grid;
+}
+
+// Custom "Add Timeline Entry" button at the end of the timeline. Big,
+// dashed, on-brand so it reads as a clear call to action — and reliably
+// spans the full timeline width.
+.buttercup-timeline__add-entry {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 64px;
+	padding: 14px 20px;
+	border: 2px dashed rgba(0, 0, 0, 0.22);
+	border-radius: 12px;
+	background: transparent;
+	color: rgba(0, 0, 0, 0.7);
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: border-color 120ms, background 120ms, color 120ms;
+
+	&:hover,
+	&:focus {
+		border-color: var(--wp-admin-theme-color, #2271b1);
+		color: var(--wp-admin-theme-color, #2271b1);
+		background: rgba(34, 113, 177, 0.04);
+		outline: none;
+	}
+}
+
+.buttercup-timeline__add-entry-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: currentcolor;
+	color: #fff;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1;
+}

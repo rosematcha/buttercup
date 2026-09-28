@@ -1,0 +1,11 @@
+/**
+ * Buttercup Timeline Entry — entry-specific frontend styles.
+ *
+ * Most layout lives on the parent .buttercup-timeline (grid + rail).
+ * This file only adds entry-local tweaks that don't depend on parent state.
+ */
+
+.buttercup-timeline-entry {
+	// Defensive: in case a theme adds list-style to InnerBlocks wrappers.
+	list-style: none;
+}

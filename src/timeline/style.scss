@@ -1,0 +1,512 @@
+/* stylelint-disable no-descending-specificity, @stylistic/max-line-length --
+ * The grid-aware selectors below are organized by concern (layout → variants →
+ * states), not by specificity, which is the correct grouping for a layered
+ * design system. Long calc() lines are kept on one line for readability. */
+
+/**
+ * Buttercup Timeline — frontend styles.
+ *
+ * Layout strategy:
+ * - The parent .buttercup-timeline is a CSS Grid that places each entry as
+ *   a row (row-gap controls inter-entry spacing).
+ * - Each entry is itself a 2- or 3-column subgrid: [date?] [marker] [content]
+ *   for left rails, mirrored for right rails. The third column only exists
+ *   when datePosition is "outside".
+ * - The rail is a single absolute pseudo-element on the parent so it spans
+ *   from the first marker to the last without per-entry coordination.
+ * - Card style wraps content in .__card with bg, padding, radius, optional
+ *   shadow, and an optional connector arrow pointing toward the rail.
+ *
+ * This avoids margin-collapse classes of bugs (every box that contains
+ * inner content uses display: flow-root) and keeps a single, predictable
+ * vertical rhythm controlled by --buttercup-timeline-gap.
+ */
+
+.buttercup-timeline {
+	--buttercup-timeline-rail-width: 2px;
+	--buttercup-timeline-marker-size: 14px;
+	--buttercup-timeline-rail-offset: 7px; // half of marker size
+	--buttercup-timeline-content-gap: 24px;
+	--buttercup-timeline-image-max-width: 480px;
+	--buttercup-timeline-image-max-height: 360px;
+	--buttercup-timeline-date-col: 110px;
+	--buttercup-timeline-card-radius: 12px;
+	--buttercup-timeline-card-padding: 20px;
+	--buttercup-timeline-image-radius: 8px;
+	--buttercup-timeline-card-bg: #fff;
+	--buttercup-timeline-arrow-size: 10px;
+
+	// Flex-column for the parent so each entry (and the editor appender)
+	// is a full-width row regardless of Gutenberg's layout wrappers. Avoids
+	// CSS Grid auto-placement issues when `display: contents` is used to
+	// flatten Gutenberg's inner-blocks divs.
+	display: flex;
+	flex-direction: column;
+	gap: var(--buttercup-timeline-gap, 40px);
+	position: relative;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	// Optional centered max-width — caps the timeline as a whole and
+	// centers it in the page container.
+	&--has-max-width {
+		max-width: var(--buttercup-timeline-max-width);
+		margin-inline: auto;
+	}
+
+	// The vertical rail itself, positioned via the parent so it spans
+	// from the first marker to the last marker without per-entry hacks.
+	&::before {
+		content: "";
+		position: absolute;
+		top: var(--buttercup-timeline-rail-offset);
+		bottom: var(--buttercup-timeline-rail-offset);
+		width: var(--buttercup-timeline-rail-width);
+		background: var(--buttercup-timeline-rail-color, currentColor);
+		pointer-events: none;
+	}
+
+	// Rail offset depends on whether the date column lives in the gutter.
+	// With date outside, the rail sits past the date column.
+	&--left.buttercup-timeline--date-inside::before {
+		left: var(--buttercup-timeline-rail-offset);
+	}
+
+	&--left.buttercup-timeline--date-outside::before {
+		left: calc(var(--buttercup-timeline-date-col) + var(--buttercup-timeline-content-gap) + var(--buttercup-timeline-rail-offset));
+	}
+
+	&--right.buttercup-timeline--date-inside::before {
+		right: var(--buttercup-timeline-rail-offset);
+	}
+
+	&--right.buttercup-timeline--date-outside::before {
+		right: calc(var(--buttercup-timeline-date-col) + var(--buttercup-timeline-content-gap) + var(--buttercup-timeline-rail-offset));
+	}
+}
+
+.buttercup-timeline-entry {
+	--buttercup-timeline-marker-col: calc(var(--buttercup-timeline-marker-size) + var(--buttercup-timeline-content-gap));
+
+	display: grid;
+	align-items: start;
+	gap: 0;
+	margin: 0;
+	padding: 0;
+
+	// 2-column layout (date inside): [marker] [content]
+	.buttercup-timeline--left.buttercup-timeline--date-inside & {
+		grid-template-columns: var(--buttercup-timeline-marker-col) minmax(0, 1fr);
+	}
+
+	.buttercup-timeline--right.buttercup-timeline--date-inside & {
+		grid-template-columns: minmax(0, 1fr) var(--buttercup-timeline-marker-col);
+	}
+
+	// 3-column layout (date outside): [date] [marker] [content] (or mirror)
+	.buttercup-timeline--left.buttercup-timeline--date-outside & {
+		grid-template-columns:
+			var(--buttercup-timeline-date-col)
+			var(--buttercup-timeline-marker-col)
+			minmax(0, 1fr);
+	}
+
+	.buttercup-timeline--right.buttercup-timeline--date-outside & {
+		grid-template-columns:
+			minmax(0, 1fr)
+			var(--buttercup-timeline-marker-col)
+			var(--buttercup-timeline-date-col);
+	}
+
+	&__date-col {
+		display: flex;
+		align-items: flex-start;
+		min-width: 0;
+
+		.buttercup-timeline--left & {
+			grid-column: 1;
+			justify-content: flex-end;
+			padding-inline-end: var(--buttercup-timeline-content-gap);
+			text-align: end;
+		}
+
+		.buttercup-timeline--right & {
+			grid-column: 3;
+			justify-content: flex-start;
+			padding-inline-start: var(--buttercup-timeline-content-gap);
+			text-align: start;
+		}
+	}
+
+	&__marker {
+		grid-row: 1;
+		width: var(--buttercup-timeline-marker-size);
+		height: var(--buttercup-timeline-marker-size);
+		border-radius: 50%;
+		background: var(--buttercup-timeline-marker-color, currentColor);
+		// Align with the card's top edge (outside-date) or with the
+		// inline date label's first line (inside-date). Overridden below.
+		margin-top: 0;
+		justify-self: center;
+		align-self: start;
+		z-index: 1;
+
+		// When the date is inline above the title, nudge the marker down
+		// to align with the date label's cap height.
+		.buttercup-timeline--date-inside & {
+			margin-top: 0.15em;
+		}
+
+		.buttercup-timeline--date-inside.buttercup-timeline--left & {
+			grid-column: 1;
+		}
+
+		.buttercup-timeline--date-inside.buttercup-timeline--right & {
+			grid-column: 2;
+		}
+
+		.buttercup-timeline--date-outside & {
+			grid-column: 2;
+		}
+
+		// Marker variants — ring uses border, filled adds a translucent halo.
+		&--ring {
+			background: transparent;
+			border: 2px solid var(--buttercup-timeline-marker-color, currentColor);
+		}
+
+		&--filled {
+			box-shadow: 0 0 0 3px color-mix(in srgb, var(--buttercup-timeline-marker-color, currentColor) 25%, transparent);
+		}
+	}
+
+	&__content {
+		display: flow-root; // contain child margins
+		min-width: 0;
+		position: relative;
+
+		.buttercup-timeline--date-inside.buttercup-timeline--left & {
+			grid-column: 2;
+		}
+
+		.buttercup-timeline--date-inside.buttercup-timeline--right & {
+			grid-column: 1;
+			text-align: right;
+		}
+
+		.buttercup-timeline--date-outside.buttercup-timeline--left & {
+			grid-column: 3;
+		}
+
+		.buttercup-timeline--date-outside.buttercup-timeline--right & {
+			grid-column: 1;
+			text-align: right;
+		}
+	}
+
+	// Plain style — just normalize child margins on the content.
+	&--style-plain &__content {
+
+		> *:first-child {
+			margin-block-start: 0;
+		}
+
+		> *:last-child {
+			margin-block-end: 0;
+		}
+	}
+
+	// Card style — boxed entry with bg, padding, radius, optional shadow + arrow.
+	&__card {
+		display: flow-root;
+		background: var(--buttercup-timeline-card-bg);
+		border-radius: var(--buttercup-timeline-card-radius);
+		padding: var(--buttercup-timeline-card-padding);
+		position: relative;
+
+		> *:first-child {
+			margin-block-start: 0;
+		}
+
+		> *:last-child {
+			margin-block-end: 0;
+		}
+	}
+
+	// Shadow variants on the parent select which shadow to use on cards.
+	.buttercup-timeline--shadow-soft & .buttercup-timeline-entry__card {
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.05);
+	}
+
+	.buttercup-timeline--shadow-medium & .buttercup-timeline-entry__card {
+		box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.08);
+	}
+
+	.buttercup-timeline--shadow-strong & .buttercup-timeline-entry__card {
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), 0 16px 40px rgba(0, 0, 0, 0.12);
+	}
+
+	// Connector arrow — small triangle on the card pointing toward the rail.
+	.buttercup-timeline--connector-arrow & .buttercup-timeline-entry__card {
+
+		&::before {
+			content: "";
+			position: absolute;
+			top: calc(var(--buttercup-timeline-card-padding) - 4px);
+			width: 0;
+			height: 0;
+			border-block: var(--buttercup-timeline-arrow-size) solid transparent;
+			pointer-events: none;
+		}
+	}
+
+	.buttercup-timeline--connector-arrow.buttercup-timeline--left & .buttercup-timeline-entry__card::before {
+		left: calc(var(--buttercup-timeline-arrow-size) * -1);
+		border-inline-end: var(--buttercup-timeline-arrow-size) solid var(--buttercup-timeline-card-bg);
+	}
+
+	.buttercup-timeline--connector-arrow.buttercup-timeline--right & .buttercup-timeline-entry__card::before {
+		right: calc(var(--buttercup-timeline-arrow-size) * -1);
+		border-inline-start: var(--buttercup-timeline-arrow-size) solid var(--buttercup-timeline-card-bg);
+	}
+
+	// Date label — small uppercase-feeling meta text.
+	&__date {
+		display: block;
+		font-size: 0.875em;
+		font-weight: 600;
+		opacity: 0.75;
+		line-height: 1.3;
+		letter-spacing: 0.01em;
+	}
+
+	// When inside a card, the date sits above the title with a small bottom margin.
+	&--date-inside &__card &__date {
+		margin: 0 0 0.4em;
+	}
+
+	// Title — heading inside the card or content.
+	&__title {
+		line-height: 1.25;
+		margin: 0 0 0.5em;
+		font-weight: 700;
+	}
+
+	// Image inside the entry.
+	&__image-wrap {
+		margin: 0 0 0.75em;
+	}
+
+	// Secondary images (entries with multiple photos) stack vertically
+	// inside the card with normal padding, never bleeding to card edges.
+	&__image-wrap--secondary {
+		margin: 0.75em 0 0;
+	}
+
+	&__image {
+		display: block;
+		max-width: min(100%, var(--buttercup-timeline-image-max-width, 480px));
+		max-height: var(--buttercup-timeline-image-max-height, 360px);
+		width: auto;
+		height: auto;
+		object-fit: cover;
+		border-radius: var(--buttercup-timeline-image-radius, 8px);
+	}
+
+	// Image-bleed: stretch image edge-to-edge at the top of the card with
+	// rounded top corners. By default the image keeps its NATURAL aspect
+	// ratio so nothing is cropped. The user can opt into a fixed shape
+	// (16:9 / 4:3 / 1:1) for visual consistency across entries.
+	.buttercup-timeline--image-bleed.buttercup-timeline--style-card & {
+
+		.buttercup-timeline-entry__card {
+
+			.buttercup-timeline-entry__image-wrap:first-child {
+				margin-inline: calc(var(--buttercup-timeline-card-padding) * -1);
+				margin-block-start: calc(var(--buttercup-timeline-card-padding) * -1);
+				margin-block-end: var(--buttercup-timeline-card-padding);
+				// In letterbox/contain fit, the empty bars show the
+				// card background so they look intentional.
+				background: var(--buttercup-timeline-card-bg);
+				border-radius: var(--buttercup-timeline-card-radius) var(--buttercup-timeline-card-radius) 0 0;
+				overflow: hidden;
+			}
+
+			.buttercup-timeline-entry__image-wrap:first-child .buttercup-timeline-entry__image {
+				display: block;
+				width: 100%;
+				height: auto;
+				max-width: none;
+				max-height: none;
+				object-fit: var(--buttercup-timeline-bleed-fit, cover);
+				object-position: center;
+				border-radius: var(--buttercup-timeline-card-radius) var(--buttercup-timeline-card-radius) 0 0;
+			}
+		}
+	}
+
+	// In bleed mode, only the FIRST (hero) image bleeds to the card edges.
+	// Subsequent images keep the regular constrained-image styling so the
+	// hero stays the focal point and additional photos read as supporting.
+	.buttercup-timeline--image-bleed.buttercup-timeline--style-card & .buttercup-timeline-entry__card .buttercup-timeline-entry__image-wrap--secondary {
+		margin-inline: 0;
+		margin-block-start: 0.75em;
+		margin-block-end: 0;
+		background: transparent;
+		border-radius: 0;
+		overflow: visible;
+
+		.buttercup-timeline-entry__image {
+			width: auto;
+			height: auto;
+			max-width: min(100%, var(--buttercup-timeline-image-max-width, 480px));
+			max-height: var(--buttercup-timeline-image-max-height, 360px);
+			aspect-ratio: auto;
+			object-fit: cover;
+			border-radius: var(--buttercup-timeline-image-radius, 8px);
+		}
+	}
+
+	// Aspect-ratio frame variants — fix the image box's shape so every
+	// entry has consistent framing. The fit (cover/contain/fill) is
+	// controlled via --buttercup-timeline-bleed-fit on the parent.
+	.buttercup-timeline--image-bleed.buttercup-timeline--bleed-16-9 & .buttercup-timeline-entry__image-wrap:first-child .buttercup-timeline-entry__image {
+		aspect-ratio: 16 / 9;
+		height: auto;
+	}
+
+	.buttercup-timeline--image-bleed.buttercup-timeline--bleed-4-3 & .buttercup-timeline-entry__image-wrap:first-child .buttercup-timeline-entry__image {
+		aspect-ratio: 4 / 3;
+		height: auto;
+	}
+
+	.buttercup-timeline--image-bleed.buttercup-timeline--bleed-1-1 & .buttercup-timeline-entry__image-wrap:first-child .buttercup-timeline-entry__image {
+		aspect-ratio: 1 / 1;
+		height: auto;
+	}
+
+	// Body — InnerBlocks output with normalized margins. Explicitly
+	// constrained so paragraph blocks can't escape the card's content
+	// column in the editor (Gutenberg's layout classes occasionally
+	// inflate widths past their parent).
+	&__body {
+		display: flow-root;
+		width: 100%;
+		max-width: 100%;
+		min-width: 0;
+		margin: 0;
+		overflow-wrap: break-word;
+
+		> *:first-child {
+			margin-block-start: 0;
+		}
+
+		> *:last-child {
+			margin-block-end: 0;
+		}
+
+		> * {
+			max-width: 100%;
+		}
+	}
+
+	// Right-side image alignment for plain style (no card to anchor to).
+	.buttercup-timeline--right.buttercup-timeline--style-plain & .buttercup-timeline-entry__image-wrap {
+		display: flex;
+		justify-content: flex-end;
+	}
+
+	// "Current" entry — pulsing marker.
+	&--current > .buttercup-timeline-entry__marker {
+		box-shadow: 0 0 0 0 color-mix(in srgb, var(--buttercup-timeline-marker-color, currentColor) 50%, transparent);
+		animation: buttercup-timeline-pulse 2s ease-out infinite;
+	}
+}
+
+// Mobile: collapse the date gutter into the card so layout doesn't crowd.
+@media (max-width: 600px) {
+
+	.buttercup-timeline {
+		--buttercup-timeline-content-gap: 16px;
+		--buttercup-timeline-card-padding: 16px;
+	}
+
+	.buttercup-timeline--date-outside.buttercup-timeline--left {
+
+		&::before {
+			left: var(--buttercup-timeline-rail-offset);
+		}
+
+		.buttercup-timeline-entry {
+			grid-template-columns: var(--buttercup-timeline-marker-col) minmax(0, 1fr);
+		}
+
+		.buttercup-timeline-entry__date-col {
+			display: contents;
+		}
+
+		.buttercup-timeline-entry__date-col > .buttercup-timeline-entry__date {
+			grid-column: 2;
+			grid-row: auto;
+			padding: 0 0 0.4em;
+			text-align: start;
+		}
+
+		.buttercup-timeline-entry__marker {
+			grid-column: 1;
+		}
+
+		.buttercup-timeline-entry__content {
+			grid-column: 2;
+		}
+	}
+
+	.buttercup-timeline--date-outside.buttercup-timeline--right {
+
+		&::before {
+			right: var(--buttercup-timeline-rail-offset);
+		}
+
+		.buttercup-timeline-entry {
+			grid-template-columns: minmax(0, 1fr) var(--buttercup-timeline-marker-col);
+		}
+
+		.buttercup-timeline-entry__date-col {
+			display: contents;
+		}
+
+		.buttercup-timeline-entry__date-col > .buttercup-timeline-entry__date {
+			grid-column: 1;
+			grid-row: auto;
+			padding: 0 0 0.4em;
+			text-align: end;
+		}
+
+		.buttercup-timeline-entry__marker {
+			grid-column: 2;
+		}
+
+		.buttercup-timeline-entry__content {
+			grid-column: 1;
+		}
+	}
+}
+
+@keyframes buttercup-timeline-pulse {
+
+	0% {
+		box-shadow: 0 0 0 0 color-mix(in srgb, var(--buttercup-timeline-marker-color, currentColor) 50%, transparent);
+	}
+
+	100% {
+		box-shadow: 0 0 0 12px color-mix(in srgb, var(--buttercup-timeline-marker-color, currentColor) 0%, transparent);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.buttercup-timeline-entry--current > .buttercup-timeline-entry__marker {
+		animation: none;
+	}
+}

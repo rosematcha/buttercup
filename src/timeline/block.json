@@ -1,0 +1,112 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "buttercup/timeline",
+	"version": "1.0.0",
+	"title": "Buttercup Timeline",
+	"category": "widgets",
+	"icon": "list-view",
+	"description": "A vertical timeline with single-sided entries.",
+	"supports": {
+		"html": false,
+		"align": [ "wide" ],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"textdomain": "buttercup",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"attributes": {
+		"style": {
+			"type": "string",
+			"default": "card"
+		},
+		"side": {
+			"type": "string",
+			"default": "left"
+		},
+		"datePosition": {
+			"type": "string",
+			"default": "outside"
+		},
+		"dateColumnWidth": {
+			"type": "number",
+			"default": 110
+		},
+		"bleedAspect": {
+			"type": "string",
+			"default": "natural"
+		},
+		"bleedFit": {
+			"type": "string",
+			"default": "cover"
+		},
+		"maxWidth": {
+			"type": "number",
+			"default": 0
+		},
+		"connector": {
+			"type": "string",
+			"default": "arrow"
+		},
+		"railColor": {
+			"type": "string",
+			"default": ""
+		},
+		"markerColor": {
+			"type": "string",
+			"default": ""
+		},
+		"accentColor": {
+			"type": "string",
+			"default": ""
+		},
+		"cardBackground": {
+			"type": "string",
+			"default": ""
+		},
+		"cardBorderRadius": {
+			"type": "number",
+			"default": 12
+		},
+		"cardPadding": {
+			"type": "number",
+			"default": 20
+		},
+		"cardShadow": {
+			"type": "string",
+			"default": "soft"
+		},
+		"imageEdgeToEdge": {
+			"type": "boolean",
+			"default": true
+		},
+		"imageRadius": {
+			"type": "number",
+			"default": 8
+		},
+		"headingLevel": {
+			"type": "number",
+			"default": 3
+		},
+		"entryGap": {
+			"type": "number",
+			"default": 40
+		},
+		"imageMaxWidth": {
+			"type": "number",
+			"default": 480
+		}
+	},
+	"providesContext": {
+		"buttercup/timelineSide": "side",
+		"buttercup/timelineStyle": "style",
+		"buttercup/timelineDatePosition": "datePosition",
+		"buttercup/timelineConnector": "connector",
+		"buttercup/timelineImageEdgeToEdge": "imageEdgeToEdge",
+		"buttercup/timelineHeadingLevel": "headingLevel"
+	}
+}
