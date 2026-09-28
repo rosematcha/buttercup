@@ -94,6 +94,10 @@ function buttercup_edit_event_wizard_render() {
 		wp_die( esc_html__( 'Invalid event.', 'buttercup' ) );
 	}
 
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		wp_die( esc_html__( 'You do not have permission to edit this event.', 'buttercup' ) );
+	}
+
 	// Enqueue media uploader.
 	wp_enqueue_media();
 

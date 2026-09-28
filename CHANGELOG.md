@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Security
+- Added `sanitize_callback => absint` to the `id` argument on the `buttercup/v1/square-image` REST route so all REST arguments declare an explicit sanitizer.
+- Added `JSON_HEX_TAG` to the Schema.org JSON-LD output on single event pages so `<` / `>` in event titles or locations cannot break out of the inline `<script>` block.
+- Added a per-post `current_user_can( 'edit_post', $post_id )` check to the event edit wizard render so users who can't edit a specific event are blocked at the form display, not just on submit.
+
 ## [1.0.0]
 
 ### Added

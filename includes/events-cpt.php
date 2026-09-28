@@ -302,6 +302,8 @@ function buttercup_event_schema_jsonld() {
 
 	$schema['eventStatus'] = 'https://schema.org/EventScheduled';
 
-	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+	// JSON_HEX_TAG ensures `<` and `>` are escaped so user-supplied titles or
+	// locations cannot break out of the inline <script> block.
+	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ) . '</script>' . "\n";
 }
 add_action( 'wp_head', 'buttercup_event_schema_jsonld' );

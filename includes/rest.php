@@ -209,8 +209,9 @@ function buttercup_register_rest_routes() {
 			},
 			'args'                => array(
 				'id' => array(
-					'type'     => 'integer',
-					'required' => true,
+					'type'              => 'integer',
+					'required'          => true,
+					'sanitize_callback' => 'absint',
 				),
 			),
 		)
