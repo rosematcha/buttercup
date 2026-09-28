@@ -1,5 +1,12 @@
 .wp-block-buttercup-team {
 
+	// The front-end grid sits on the block wrapper, but in the editor the members
+	// are nested one level deeper. Let that wrapper span every column so the inner
+	// layout grid below gets the full width.
+	> .block-editor-inner-blocks {
+		grid-column: 1 / -1;
+	}
+
 	>.block-editor-inner-blocks > .block-editor-block-list__layout {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(var(--buttercup-min-card, 200px), 1fr));
