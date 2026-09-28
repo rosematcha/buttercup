@@ -454,9 +454,11 @@ function buttercup_add_event_wizard_page( $error = '' ) {
 						'post_type'      => 'buttercup_event',
 						'posts_per_page' => 1,
 						'post_status'    => 'any',
+						// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Sort recent events by start date for smart location default.
 						'meta_key'       => '_buttercup_event_start',
 						'orderby'        => 'meta_value',
 						'order'          => 'DESC',
+						// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Find most recent event with a location for smart default.
 						'meta_query'     => array(
 							array(
 								'key'     => '_buttercup_event_location',

@@ -4,6 +4,7 @@
 
     <file>buttercup.php</file>
     <file>includes</file>
+    <file>templates</file>
     <file>uninstall.php</file>
 
     <exclude-pattern>*/vendor/*</exclude-pattern>
@@ -23,6 +24,14 @@
         <!-- Project uses procedural includes, not class-per-file convention -->
         <exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
         <exclude name="WordPress.Files.FileName.NotHyphenatedLowercase"/>
+    </rule>
+
+    <!-- WP template hierarchy filenames must match the post type slug (single-buttercup_event.php, archive-buttercup_event.php). -->
+    <rule ref="WordPress.Files.FileName.NotHyphenatedLowercase">
+        <exclude-pattern>*/templates/*</exclude-pattern>
+    </rule>
+    <rule ref="WordPress.Files.FileName.InvalidClassFileName">
+        <exclude-pattern>*/templates/*</exclude-pattern>
     </rule>
 
     <rule ref="PHPCompatibilityWP"/>

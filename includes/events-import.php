@@ -289,6 +289,7 @@ function buttercup_import_parsed_events( $events ) {
 					'post_type'      => 'buttercup_event',
 					'posts_per_page' => 1,
 					'post_status'    => 'any',
+					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Import dedup lookup by event UID.
 					'meta_query'     => array(
 						array(
 							'key'   => '_buttercup_event_uid',
@@ -318,6 +319,7 @@ function buttercup_import_parsed_events( $events ) {
 					'post_type'      => 'buttercup_event',
 					'posts_per_page' => 1,
 					'post_status'    => 'any',
+					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Import dedup fallback by Facebook ID for backward compat.
 					'meta_query'     => array(
 						array(
 							'key'   => '_buttercup_event_facebook_id',
@@ -348,6 +350,7 @@ function buttercup_import_parsed_events( $events ) {
 					'posts_per_page' => 1,
 					'post_status'    => 'any',
 					'title'          => $title,
+					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Import dedup fallback by title + start date.
 					'meta_query'     => array(
 						array(
 							'key'   => '_buttercup_event_start',

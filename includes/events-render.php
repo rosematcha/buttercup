@@ -54,9 +54,11 @@ function buttercup_render_events_upcoming( $count, $show_past_link = true ) {
 			'post_type'      => 'buttercup_event',
 			'posts_per_page' => $count,
 			'post_status'    => 'publish',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Events sorted by start date is core plugin functionality; mitigated by versioned cache.
 			'meta_key'       => '_buttercup_event_start',
 			'orderby'        => 'meta_value',
 			'order'          => 'ASC',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Filtering upcoming events by start date is core plugin functionality; mitigated by versioned cache.
 			'meta_query'     => array(
 				array(
 					'key'     => '_buttercup_event_start',
@@ -108,9 +110,11 @@ function buttercup_render_events_past( $count ) {
 			'post_type'      => 'buttercup_event',
 			'posts_per_page' => $count,
 			'post_status'    => 'publish',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Events sorted by start date is core plugin functionality; mitigated by versioned cache.
 			'meta_key'       => '_buttercup_event_start',
 			'orderby'        => 'meta_value',
 			'order'          => 'DESC',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Filtering past events by start date is core plugin functionality; mitigated by versioned cache.
 			'meta_query'     => array(
 				array(
 					'key'     => '_buttercup_event_start',
@@ -137,7 +141,7 @@ function buttercup_render_events_past( $count ) {
 }
 
 /**
- * Render a list of events grouped by month, TEC-style.
+ * Render a list of events grouped by month.
  *
  * @param WP_Query $query The event query.
  * @return string Rendered HTML.
@@ -171,7 +175,7 @@ function buttercup_render_event_list( $query ) {
 }
 
 /**
- * Render a single event card in TEC list style.
+ * Render a single event card.
  *
  * @param int $post_id The event post ID.
  * @return string Rendered HTML.

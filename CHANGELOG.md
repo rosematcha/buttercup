@@ -9,6 +9,9 @@ All notable changes to this project will be documented in this file.
 - Added `JSON_HEX_TAG` to the Schema.org JSON-LD output on single event pages so `<` / `>` in event titles or locations cannot break out of the inline `<script>` block.
 - Added a per-post `current_user_can( 'edit_post', $post_id )` check to the event edit wizard render so users who can't edit a specific event are blocked at the form display, not just on submit.
 
+### Fixed
+- Suppressed Plugin Checker warnings for intentional `meta_query`/`meta_key`/`tax_query`/`post__not_in` usage in events and tag-showcase queries with inline `phpcs:ignore` annotations explaining the rationale.
+
 ## [1.0.0]
 
 ### Added

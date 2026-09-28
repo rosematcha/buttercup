@@ -29,7 +29,7 @@ function buttercup_get_event_page_mode( $post_id ) {
 
 /**
  * Filter the single template for buttercup_event posts.
- * Only applies the TEC-style template when page mode is 'template'.
+ * Only applies the bundled template when page mode is 'template'.
  *
  * @param string $template Path to the template file.
  * @return string Filtered template path.
@@ -196,6 +196,7 @@ function buttercup_update_standalone_slugs( $post_id ) {
 			'post_type'      => 'buttercup_event',
 			'posts_per_page' => -1,
 			'post_status'    => 'publish',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Filtering events by page mode meta; result is cached.
 			'meta_query'     => array(
 				array(
 					'key'   => '_buttercup_event_page_mode',
@@ -361,10 +362,13 @@ function buttercup_get_adjacent_event( $post_id, $direction = 'next' ) {
 			'post_type'      => 'buttercup_event',
 			'posts_per_page' => 1,
 			'post_status'    => 'publish',
+			// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- Excludes only the current event from prev/next navigation.
 			'post__not_in'   => array( $post_id ),
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Events sorted by start date for prev/next navigation.
 			'meta_key'       => '_buttercup_event_start',
 			'orderby'        => 'meta_value',
 			'order'          => $is_next ? 'ASC' : 'DESC',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Filtering events by start date for prev/next navigation.
 			'meta_query'     => array(
 				array(
 					'key'     => '_buttercup_event_start',

@@ -188,6 +188,7 @@ function buttercup_fb_sync_single_event( $fb_event ) {
 			'post_type'      => 'buttercup_event',
 			'posts_per_page' => 1,
 			'post_status'    => 'any',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Lookup by Facebook ID for sync dedup; runs once per event during cron sync.
 			'meta_query'     => array(
 				array(
 					'key'   => '_buttercup_event_facebook_id',

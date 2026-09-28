@@ -348,9 +348,11 @@ function buttercup_rest_events_status( $request ) {
 		'post_type'      => 'buttercup_event',
 		'posts_per_page' => $events_to_show,
 		'post_status'    => 'publish',
+		// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Events sorted by start date is core plugin functionality; mitigated by versioned cache.
 		'meta_key'       => '_buttercup_event_start',
 		'orderby'        => 'meta_value',
 		'order'          => 'past' === $display_mode ? 'DESC' : 'ASC',
+		// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Filtering events by start date is core plugin functionality; mitigated by versioned cache.
 		'meta_query'     => array(
 			array(
 				'key'     => '_buttercup_event_start',

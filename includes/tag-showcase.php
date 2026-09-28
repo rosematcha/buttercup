@@ -321,12 +321,14 @@ function buttercup_tag_showcase_get_query_args( $attrs, $for_status = false ) {
 	);
 
 	if ( ! empty( $tax_query ) ) {
+		// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Tag showcase requires taxonomy filtering by design.
 		$query_args['tax_query'] = $tax_query;
 	}
 
 	if ( $attrs['exclude_current_post'] ) {
 		$current_post_id = buttercup_tag_showcase_get_current_post_id();
 		if ( $current_post_id > 0 ) {
+			// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- Excludes only the current post; impact bounded.
 			$query_args['post__not_in'] = array( $current_post_id );
 		}
 	}
