@@ -2,7 +2,7 @@
 Contributors: developreese
 Tags: blocks, events, team, timeline, ical
 Requires at least: 5.3
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 7.2
 Stable tag: 1.0.0
 License: Unlicense
