@@ -13,6 +13,7 @@ All notable changes to this project will be documented in this file.
 - Suppressed Plugin Checker warnings for intentional `meta_query`/`meta_key`/`tax_query`/`post__not_in` usage in events and tag-showcase queries with inline `phpcs:ignore` annotations explaining the rationale.
 - Events archive, events block, and single event pages now use the theme font instead of a hard-coded system font stack.
 - Single event previous/next links now truncate within their own half of the row instead of overlapping on narrow screens, and have a larger tap area.
+- Homepage feed hero images now offer the resized versions WordPress generates (`srcset`/`sizes`) instead of always loading the full-size original.
 
 ### Changed
 - Homepage image picker messages and the feed/showcase "Read More" placeholders are now translatable.

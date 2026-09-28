@@ -373,7 +373,22 @@ function buttercup_homepage_feed_get_attachment_data( $attachment_id ) {
 		'width'  => intval( $src[1] ),
 		'height' => intval( $src[2] ),
 		'alt'    => is_string( $alt ) ? trim( $alt ) : '',
+		'srcset' => (string) wp_get_attachment_image_srcset( $attachment_id, 'full' ),
 	);
+}
+
+/**
+ * Get the srcset value for attachment data, falling back to its single URL.
+ *
+ * @param array|null $data Attachment data from buttercup_homepage_feed_get_attachment_data().
+ * @return string Srcset attribute value.
+ */
+function buttercup_homepage_feed_get_srcset( $data ) {
+	if ( ! $data ) {
+		return '';
+	}
+
+	return ! empty( $data['srcset'] ) ? $data['srcset'] : ( $data['url'] ?? '' );
 }
 
 /**
@@ -448,16 +463,18 @@ function buttercup_homepage_feed_render_hero_item( $post, $thumbnail_pair, $is_m
 		$classes[] = 'is-mast';
 	}
 
-	$mobile_url  = $mobile && ! empty( $mobile['url'] ) ? $mobile['url'] : ( $desktop['url'] ?? '' );
-	$desktop_url = $desktop && ! empty( $desktop['url'] ) ? $desktop['url'] : $mobile_url;
+	$mobile_data  = $mobile && ! empty( $mobile['url'] ) ? $mobile : $desktop;
+	$desktop_data = $desktop && ! empty( $desktop['url'] ) ? $desktop : $mobile_data;
+	$mobile_url   = $mobile_data['url'] ?? '';
+	$desktop_url  = $desktop_data['url'] ?? '';
 
 	$html  = '<article class="' . esc_attr( implode( ' ', $classes ) ) . '" data-post-id="' . esc_attr( $post_id ) . '">';
 	$html .= '<a class="buttercup-homepage-feed__hero-link" href="' . esc_url( $link ) . '" aria-label="' . esc_attr( $title ) . '">';
 	$html .= '<picture class="buttercup-homepage-feed__picture">';
 	if ( '' !== $desktop_url ) {
-		$html .= '<source media="(min-width: 1024px)" srcset="' . esc_url( $desktop_url ) . '">';
+		$html .= '<source media="(min-width: 1024px)" srcset="' . esc_attr( buttercup_homepage_feed_get_srcset( $desktop_data ) ) . '" sizes="100vw">';
 	}
-	$html .= '<img class="buttercup-homepage-feed__hero-image" loading="lazy" decoding="async" src="' . esc_url( $mobile_url ) . '" alt="' . esc_attr( $alt ) . '"';
+	$html .= '<img class="buttercup-homepage-feed__hero-image" loading="lazy" decoding="async" src="' . esc_url( $mobile_url ) . '" srcset="' . esc_attr( buttercup_homepage_feed_get_srcset( $mobile_data ) ) . '" sizes="100vw" alt="' . esc_attr( $alt ) . '"';
 	if ( ! empty( $mobile['width'] ) && ! empty( $mobile['height'] ) ) {
 		$html .= ' width="' . esc_attr( intval( $mobile['width'] ) ) . '" height="' . esc_attr( intval( $mobile['height'] ) ) . '"';
 	}
