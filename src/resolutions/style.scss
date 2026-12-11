@@ -1,16 +1,9 @@
 /*!
  * Satisfy by Sideshow, Apache License 2.0.
- * Shadows Into Light by Kimberly Geswein, SIL Open Font License 1.1.
  */
 @font-face {
 	font-family: "Buttercup Satisfy";
 	src: url(./fonts/satisfy.woff2) format("woff2");
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "Buttercup Marker";
-	src: url(./fonts/shadowsintolight.woff2) format("woff2");
 	font-display: swap;
 }
 
@@ -94,38 +87,25 @@
 	box-shadow: 0 10px 24px rgba(21, 46, 92, 0.18), 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
+// When the back is taller than the front, the photo grows to fill the gap.
 .buttercup-resolution__front {
 	position: relative;
+	display: flex;
+	flex-direction: column;
 }
 
 .buttercup-resolution__photo {
 	display: block;
+	flex-grow: 1;
 	width: 100%;
 	height: auto;
 	aspect-ratio: 4 / 5;
 	object-fit: cover;
 }
 
-.buttercup-resolution__photo.is-sign {
-	display: grid;
-	place-items: center;
+// A card without a photo yet shows the postcard's empty backdrop.
+.buttercup-resolution__photo.is-empty {
 	background: #4a6594 url(./backdrop.webp) center / cover;
-	container-type: inline-size;
-}
-
-.buttercup-resolutions .buttercup-resolution__sign {
-	width: 76%;
-	min-height: 40%;
-	display: grid;
-	place-items: center;
-	padding: 6%;
-	background: #fbfbf8;
-	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-	transform: rotate(-2deg);
-	font: 400 11cqw/1.05 "Buttercup Marker", cursive;
-	text-transform: uppercase;
-	color: #36435e;
-	overflow-wrap: anywhere;
 }
 
 .buttercup-resolutions .buttercup-resolution__price {

@@ -71,7 +71,7 @@ function PhotoToolbar( { imageId, setAttributes } ) {
 	);
 }
 
-function CardFront( { item, price, funded, imageUrl } ) {
+function CardFront( { price, funded, imageUrl } ) {
 	return (
 		<div className="buttercup-resolution__face buttercup-resolution__front">
 			{ imageUrl ? (
@@ -81,13 +81,7 @@ function CardFront( { item, price, funded, imageUrl } ) {
 					alt=""
 				/>
 			) : (
-				<span className="buttercup-resolution__photo is-sign">
-					<RichText.Content
-						tagName="span"
-						className="buttercup-resolution__sign"
-						value={ item }
-					/>
-				</span>
+				<span className="buttercup-resolution__photo is-empty" />
 			) }
 			{ funded && (
 				<span className="buttercup-resolution__stamp">
@@ -137,7 +131,6 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 			</InspectorControls>
 			<CardFront
-				item={ item }
 				price={ price }
 				funded={ funded }
 				imageUrl={ imageUrl }
@@ -157,7 +150,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					className="buttercup-resolution__note"
 					value={ note }
 					onChange={ ( value ) => setAttributes( { note: value } ) }
-					placeholder={ __( 'Text shown on the back', 'buttercup' ) }
+					placeholder={ __(
+						'A little write up about why this is important to our students.',
+						'buttercup'
+					) }
 					allowedFormats={ [ 'core/bold', 'core/italic' ] }
 				/>
 			</div>

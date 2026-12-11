@@ -35,7 +35,7 @@ function buttercup_resolution_item_text( $attributes ) {
 }
 
 /**
- * Render the front of a card: the photo, or the item written on a sign.
+ * Render the front of a card: the photo, or the empty backdrop when it has none.
  *
  * @param array $attributes Block attributes.
  * @return string Front-face inner HTML.
@@ -57,7 +57,7 @@ function buttercup_render_resolution_photo( $attributes ) {
 			return $image;
 		}
 	}
-	return '<span class="buttercup-resolution__photo is-sign"><span class="buttercup-resolution__sign">' . buttercup_resolution_item_text( $attributes ) . '</span></span>';
+	return '<span class="buttercup-resolution__photo is-empty"></span>';
 }
 
 /**
