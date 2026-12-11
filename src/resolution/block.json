@@ -9,6 +9,7 @@
 	"description": "A photo card that flips to show a price and a give button.",
 	"supports": {
 		"html": false,
+		"customClassName": false,
 		"inserter": false
 	},
 	"parent": [ "buttercup/resolution-studio" ],

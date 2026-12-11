@@ -94,9 +94,7 @@ function buttercup_render_resolution( $attributes, $content, $block ) {
 	$item  = buttercup_resolution_item_text( $attributes );
 	$note  = isset( $attributes['note'] ) ? $attributes['note'] : '';
 
-	$wrapper = get_block_wrapper_attributes(
-		array( 'class' => 'buttercup-resolution' )
-	);
+	$wrapper = 'class="wp-block-buttercup-resolution buttercup-resolution"';
 
 	$front = '<div class="buttercup-resolution__face buttercup-resolution__front">'
 		. buttercup_render_resolution_photo( $attributes )
