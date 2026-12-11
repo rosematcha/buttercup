@@ -22,7 +22,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 - Homepage image picker messages and the feed/showcase "Read More" placeholders are now translatable.
-- `readme.txt` "Tested up to" raised to WordPress 7.1.
+- `readme.txt` "Tested up to" raised to WordPress 7.2.
 
 ## [1.0.0]
 
