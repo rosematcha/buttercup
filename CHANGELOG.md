@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 - Resolutions Wall block: named columns of photo cards that flip on hover or tap to show the item, its price, a note, and a give button linking to one donation URL set on the wall. Cards without a photo show the postcard's empty bokeh backdrop, on phones each studio is a swipeable row that runs to the screen edges, and funded cards get a "Resolved!" stamp with no give button.
+- Resolutions Header block: a navy banner with gold dust, a gold script title, and a line of text.
 
 ### Security
 - Added `sanitize_callback => absint` to the `id` argument on the `buttercup/v1/square-image` REST route so all REST arguments declare an explicit sanitizer.

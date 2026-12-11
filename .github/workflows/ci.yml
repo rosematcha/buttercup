@@ -115,6 +115,7 @@ jobs:
             build/resolution-studio/index.asset.php
             build/resolutions/index.asset.php
             build/resolutions/view.asset.php
+            build/resolutions-header/index.asset.php
             build/row-layout/index.asset.php
             build/tag-showcase/index.asset.php
             build/team/index.asset.php
