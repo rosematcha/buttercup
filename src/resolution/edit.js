@@ -144,12 +144,13 @@ export default function Edit( { attributes, setAttributes } ) {
 			/>
 			<div className="buttercup-resolution__face buttercup-resolution__back">
 				<RichText
-					tagName="h3"
+					tagName="h4"
 					className="buttercup-resolution__item"
 					value={ item }
 					onChange={ ( value ) => setAttributes( { item: value } ) }
 					placeholder={ __( 'Item', 'buttercup' ) }
 					allowedFormats={ [] }
+					disableLineBreaks
 				/>
 				<RichText
 					tagName="p"

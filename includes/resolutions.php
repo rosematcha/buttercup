@@ -24,6 +24,17 @@ function buttercup_format_resolution_price( $amount ) {
 }
 
 /**
+ * Get a card's item name as plain text, keeping line breaks as spaces.
+ *
+ * @param array $attributes Block attributes.
+ * @return string Item text with entities intact and no tags.
+ */
+function buttercup_resolution_item_text( $attributes ) {
+	$item = isset( $attributes['item'] ) ? $attributes['item'] : '';
+	return wp_kses( preg_replace( '/<br\s*\/?>/i', ' ', $item ), array() );
+}
+
+/**
  * Render the front of a card: the photo, or the item written on a sign.
  *
  * @param array $attributes Block attributes.
@@ -39,15 +50,14 @@ function buttercup_render_resolution_photo( $attributes ) {
 			array(
 				'class'   => 'buttercup-resolution__photo',
 				'loading' => 'lazy',
-				'sizes'   => '(max-width: 760px) 78vw, 340px',
+				'sizes'   => '(max-width: 760px) 78vw, 33vw',
 			)
 		);
 		if ( $image ) {
 			return $image;
 		}
 	}
-	$item = isset( $attributes['item'] ) ? $attributes['item'] : '';
-	return '<span class="buttercup-resolution__photo is-sign"><span class="buttercup-resolution__sign">' . wp_kses( $item, array() ) . '</span></span>';
+	return '<span class="buttercup-resolution__photo is-sign"><span class="buttercup-resolution__sign">' . buttercup_resolution_item_text( $attributes ) . '</span></span>';
 }
 
 /**
@@ -82,7 +92,7 @@ function buttercup_render_resolution( $attributes, $content, $block ) {
 	unset( $content );
 	$funded = ! empty( $attributes['funded'] );
 	$price  = buttercup_format_resolution_price( isset( $attributes['price'] ) ? $attributes['price'] : 0 );
-	$item   = isset( $attributes['item'] ) ? wp_kses( $attributes['item'], array() ) : '';
+	$item   = buttercup_resolution_item_text( $attributes );
 	$note   = isset( $attributes['note'] ) ? $attributes['note'] : '';
 	$stamp  = $funded ? '<span class="buttercup-resolution__stamp">' . esc_html__( 'Resolved!', 'buttercup' ) . '</span>' : '';
 
@@ -90,14 +100,14 @@ function buttercup_render_resolution( $attributes, $content, $block ) {
 		array( 'class' => 'buttercup-resolution' . ( $funded ? ' is-funded' : '' ) )
 	);
 
-	$front = '<button type="button" class="buttercup-resolution__face buttercup-resolution__front" aria-expanded="false">'
+	$front = '<div class="buttercup-resolution__face buttercup-resolution__front">'
 		. buttercup_render_resolution_photo( $attributes )
 		. $stamp
 		. '<span class="buttercup-resolution__price">' . esc_html( $price ) . '</span>'
-		. '</button>';
+		. '</div>';
 
 	$back = '<div class="buttercup-resolution__face buttercup-resolution__back">'
-		. '<h3 class="buttercup-resolution__item">' . $item . '</h3>'
+		. '<h4 class="buttercup-resolution__item">' . $item . '</h4>'
 		. '<p class="buttercup-resolution__amount">' . esc_html( $price ) . '</p>'
 		. ( '' !== $note ? '<p class="buttercup-resolution__note">' . wp_kses_post( $note ) . '</p>' : '' )
 		. buttercup_render_resolution_give( $attributes, $block, $price )

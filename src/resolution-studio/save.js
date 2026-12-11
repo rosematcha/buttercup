@@ -14,11 +14,13 @@ export default function save( { attributes } ) {
 
 	return (
 		<div { ...blockProps }>
-			<RichText.Content
-				tagName="h3"
-				className="buttercup-resolution-studio__name"
-				value={ attributes.name }
-			/>
+			{ attributes.name && (
+				<RichText.Content
+					tagName="h3"
+					className="buttercup-resolution-studio__name"
+					value={ attributes.name }
+				/>
+			) }
 			<div { ...innerBlocksProps } />
 		</div>
 	);

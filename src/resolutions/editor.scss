@@ -2,14 +2,8 @@
 .buttercup-resolution.is-editing {
 	transform: none;
 
-	.buttercup-resolution__face {
-		cursor: default;
-	}
-
 	.buttercup-resolution__back {
-		position: static;
 		transform: none;
-		min-height: 0;
 	}
 }
 

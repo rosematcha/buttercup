@@ -1,24 +1,29 @@
 /**
- * Flip a resolution card on tap or click. Hover flips it with CSS alone.
+ * Flip a resolution card on tap. Hover and keyboard focus flip it with CSS.
  *
  * @param {HTMLElement} card  The card element.
  * @param {Event}       event The click event.
  */
 function toggleCard( card, event ) {
-	if ( event.target.closest( 'a' ) ) {
-		return;
+	if ( ! event.target.closest( 'a' ) ) {
+		card.classList.toggle( 'is-flipped' );
 	}
-	const flipped = card.classList.toggle( 'is-flipped' );
-	card.querySelector( '.buttercup-resolution__front' )?.setAttribute(
-		'aria-expanded',
-		String( flipped )
-	);
 }
 
-document.addEventListener( 'DOMContentLoaded', () => {
+function init() {
+	// Devices that can hover flip on hover; a click there would leave the card stuck.
+	if ( window.matchMedia( '(hover: hover)' ).matches ) {
+		return;
+	}
 	document.querySelectorAll( '.buttercup-resolution' ).forEach( ( card ) => {
 		card.addEventListener( 'click', ( event ) =>
 			toggleCard( card, event )
 		);
 	} );
-} );
+}
+
+if ( document.readyState === 'loading' ) {
+	document.addEventListener( 'DOMContentLoaded', init );
+} else {
+	init();
+}
