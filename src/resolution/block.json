@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "buttercup/resolution",
+	"version": "1.0.0",
+	"title": "Resolution Card",
+	"category": "widgets",
+	"icon": "money-alt",
+	"description": "A photo card that flips to show a price and a give button.",
+	"supports": {
+		"html": false,
+		"inserter": false
+	},
+	"parent": [ "buttercup/resolution-studio" ],
+	"textdomain": "buttercup",
+	"editorScript": "file:./index.js",
+	"usesContext": [ "buttercup/giveUrl" ],
+	"attributes": {
+		"item": {
+			"type": "string",
+			"default": ""
+		},
+		"price": {
+			"type": "number",
+			"default": 0
+		},
+		"note": {
+			"type": "string",
+			"default": ""
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0
+		}
+	}
+}

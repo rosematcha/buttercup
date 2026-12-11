@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "buttercup/resolution-studio",
+	"version": "1.0.0",
+	"title": "Resolutions Column",
+	"category": "widgets",
+	"icon": "columns",
+	"description": "A named column of resolution cards.",
+	"supports": {
+		"html": false,
+		"inserter": false
+	},
+	"parent": [ "buttercup/resolutions" ],
+	"textdomain": "buttercup",
+	"editorScript": "file:./index.js",
+	"attributes": {
+		"name": {
+			"type": "string",
+			"source": "html",
+			"selector": ".buttercup-resolution-studio__name",
+			"default": ""
+		}
+	}
+}
