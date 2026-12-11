@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- Resolutions Wall block: named columns of photo cards that flip on hover or tap to show the item, its price, a note, and a give button linking to one donation URL set on the wall. Cards without a photo show the item written on a sign, and funded cards get a "Resolved!" stamp with no give button.
+
 ### Security
 - Added `sanitize_callback => absint` to the `id` argument on the `buttercup/v1/square-image` REST route so all REST arguments declare an explicit sanitizer.
 - Added `JSON_HEX_TAG` to the Schema.org JSON-LD output on single event pages so `<` / `>` in event titles or locations cannot break out of the inline `<script>` block.

@@ -1,0 +1,256 @@
+/*!
+ * Satisfy by Sideshow, Apache License 2.0.
+ * Shadows Into Light by Kimberly Geswein, SIL Open Font License 1.1.
+ */
+@font-face {
+	font-family: "Buttercup Satisfy";
+	src: url(./fonts/satisfy.woff2) format("woff2");
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Buttercup Marker";
+	src: url(./fonts/shadowsintolight.woff2) format("woff2");
+	font-display: swap;
+}
+
+.buttercup-resolutions {
+	--buttercup-resolutions-ink: #1e3f7a;
+	--buttercup-resolutions-gold: #e2bd6b;
+	--buttercup-resolutions-price: #92701f;
+	--buttercup-resolutions-stamp: #d32086;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 40px 32px;
+}
+
+.buttercup-resolution-studio {
+	display: grid;
+	gap: 28px;
+	align-content: start;
+	min-width: 0;
+}
+
+.buttercup-resolutions .buttercup-resolution-studio__name {
+	margin: 0;
+	text-align: center;
+	font: 400 34px/1.15 "Buttercup Satisfy", cursive;
+	color: var(--buttercup-resolutions-ink);
+}
+
+.buttercup-resolution-studio__cards {
+	display: grid;
+	gap: 28px;
+}
+
+.buttercup-resolution {
+	perspective: 1400px;
+	transform: rotate(-1.4deg);
+	transition: transform 0.3s;
+
+	&:nth-child(even) {
+		transform: rotate(1.2deg);
+	}
+}
+
+.buttercup-resolution__inner {
+	position: relative;
+	transform-style: preserve-3d;
+	transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.buttercup-resolution.is-flipped {
+	transform: none;
+
+	.buttercup-resolution__inner {
+		transform: rotateY(180deg);
+	}
+}
+
+@media (hover: hover) {
+
+	.buttercup-resolution:hover {
+		transform: none;
+
+		.buttercup-resolution__inner {
+			transform: rotateY(180deg);
+		}
+	}
+}
+
+.buttercup-resolution__face {
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 12px 12px 0;
+	border: 0;
+	border-radius: 0;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+	text-align: center;
+	cursor: pointer;
+	backface-visibility: hidden;
+	box-shadow: 0 10px 24px rgba(21, 46, 92, 0.18), 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.buttercup-resolution .buttercup-resolution__front {
+	position: relative;
+
+	&:hover,
+	&:focus {
+		background: #fff;
+		color: inherit;
+	}
+
+	&:focus-visible {
+		outline: 3px solid var(--buttercup-resolutions-gold);
+		outline-offset: 3px;
+	}
+}
+
+.buttercup-resolution__photo {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+}
+
+.buttercup-resolution__photo.is-sign {
+	display: grid;
+	place-items: center;
+	background:
+		radial-gradient(circle at 18% 22%, rgba(242, 205, 120, 0.55) 0 9%, transparent 10%),
+		radial-gradient(circle at 82% 16%, rgba(255, 236, 190, 0.45) 0 7%, transparent 8%),
+		radial-gradient(circle at 72% 78%, rgba(242, 205, 120, 0.5) 0 11%, transparent 12%),
+		radial-gradient(circle at 24% 84%, rgba(255, 236, 190, 0.4) 0 6%, transparent 7%),
+		linear-gradient(180deg, #6f8ab5, #3f5f95);
+	container-type: inline-size;
+}
+
+.buttercup-resolutions .buttercup-resolution__sign {
+	width: 76%;
+	min-height: 40%;
+	display: grid;
+	place-items: center;
+	padding: 6%;
+	background: #fbfbf8;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+	transform: rotate(-2deg);
+	font: 400 11cqw/1.05 "Buttercup Marker", cursive;
+	text-transform: uppercase;
+	color: #36435e;
+	overflow-wrap: anywhere;
+}
+
+.buttercup-resolutions .buttercup-resolution__price {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 64px;
+	font-size: 28px;
+	font-weight: 800;
+	line-height: 1;
+	color: var(--buttercup-resolutions-price);
+}
+
+.buttercup-resolution.is-funded .buttercup-resolution__price {
+	color: #718096;
+	text-decoration: line-through 3px;
+}
+
+.buttercup-resolutions .buttercup-resolution__stamp {
+	position: absolute;
+	right: 18px;
+	bottom: 84px;
+	padding: 6px 10px;
+	border: 3px solid var(--buttercup-resolutions-stamp);
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.9);
+	color: var(--buttercup-resolutions-stamp);
+	font-size: 22px;
+	font-weight: 800;
+	line-height: 1;
+	transform: rotate(-12deg);
+}
+
+.buttercup-resolution__back {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 12px;
+	padding: 28px 24px;
+	background: var(--buttercup-resolutions-ink);
+	color: #fff;
+	transform: rotateY(180deg);
+	cursor: default;
+}
+
+.buttercup-resolutions .buttercup-resolution__item {
+	margin: 0;
+	font: 400 34px/1.1 "Buttercup Satisfy", cursive;
+	color: var(--buttercup-resolutions-gold);
+}
+
+.buttercup-resolutions .buttercup-resolution__amount {
+	margin: 0;
+	font-size: 40px;
+	font-weight: 800;
+	line-height: 1;
+}
+
+.buttercup-resolutions .buttercup-resolution__note {
+	margin: 0;
+	font-size: 17px;
+	line-height: 1.45;
+	color: #dbe4f3;
+}
+
+.buttercup-resolutions .buttercup-resolution__give {
+	margin-top: 8px;
+	padding: 12px 26px;
+	border-radius: 3px;
+	background: var(--buttercup-resolutions-gold);
+	color: var(--buttercup-resolutions-ink);
+	font-size: 17px;
+	font-weight: 800;
+	line-height: 1.2;
+	text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.buttercup-resolution,
+	.buttercup-resolution__inner {
+		transition: none;
+	}
+}
+
+@media (max-width: 760px) {
+
+	.buttercup-resolutions {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.buttercup-resolutions .buttercup-resolution-studio__name {
+		text-align: left;
+	}
+
+	.buttercup-resolution-studio__cards {
+		grid-auto-flow: column;
+		grid-auto-columns: 78%;
+		gap: 16px;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		padding: 12px 8px 24px;
+		scrollbar-width: none;
+	}
+
+	.buttercup-resolution {
+		scroll-snap-align: start;
+	}
+}

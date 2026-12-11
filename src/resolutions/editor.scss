@@ -1,0 +1,24 @@
+// In the editor, show both faces stacked so every field can be edited in place.
+.buttercup-resolution.is-editing {
+	transform: none;
+
+	.buttercup-resolution__face {
+		cursor: default;
+	}
+
+	.buttercup-resolution__back {
+		position: static;
+		transform: none;
+		min-height: 0;
+	}
+}
+
+.buttercup-resolutions .buttercup-resolution-studio__cards > .block-list-appender {
+	position: static;
+}
+
+// Editor auto margins would shrink the cards inside the grid.
+.buttercup-resolutions .buttercup-resolution-studio__cards > .wp-block {
+	margin-right: 0;
+	margin-left: 0;
+}

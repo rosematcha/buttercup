@@ -111,6 +111,10 @@ jobs:
             build/events-meta/index.asset.php
             build/homepage-feed/index.asset.php
             build/row-column/index.asset.php
+            build/resolution/index.asset.php
+            build/resolution-studio/index.asset.php
+            build/resolutions/index.asset.php
+            build/resolutions/view.asset.php
             build/row-layout/index.asset.php
             build/tag-showcase/index.asset.php
             build/team/index.asset.php
