@@ -60,7 +60,6 @@
 }
 
 .buttercup-resolution.is-flipped {
-	transform: none;
 
 	.buttercup-resolution__inner {
 		transform: rotateY(180deg);
@@ -69,7 +68,6 @@
 
 // Focus on the give link flips the card so the link is visible.
 .buttercup-resolution:focus-within {
-	transform: none;
 
 	.buttercup-resolution__inner {
 		transform: rotateY(180deg);
@@ -111,12 +109,7 @@
 .buttercup-resolution__photo.is-sign {
 	display: grid;
 	place-items: center;
-	background:
-		radial-gradient(circle at 18% 22%, rgba(242, 205, 120, 0.55) 0 9%, transparent 10%),
-		radial-gradient(circle at 82% 16%, rgba(255, 236, 190, 0.45) 0 7%, transparent 8%),
-		radial-gradient(circle at 72% 78%, rgba(242, 205, 120, 0.5) 0 11%, transparent 12%),
-		radial-gradient(circle at 24% 84%, rgba(255, 236, 190, 0.4) 0 6%, transparent 7%),
-		linear-gradient(180deg, #6f8ab5, #3f5f95);
+	background: #4a6594 url(./backdrop.webp) center / cover;
 	container-type: inline-size;
 }
 
@@ -233,17 +226,21 @@
 		text-align: left;
 	}
 
+	// The row bleeds to the screen edges so cards and the flip are not clipped
+	// at the content box; the padding keeps the first card on the text edge.
 	.buttercup-resolution-studio__cards {
+		--buttercup-resolutions-bleed: calc(50vw - 50%);
 		grid-auto-flow: column;
-		grid-auto-columns: 78%;
+		grid-auto-columns: min(78vw, 360px);
 		gap: 16px;
+		margin: -16px calc(-1 * var(--buttercup-resolutions-bleed)) -24px;
+		padding: 28px var(--buttercup-resolutions-bleed) 48px;
 		overflow-x: auto;
 		scroll-snap-type: x mandatory;
-		padding: 12px 8px 24px;
 		scrollbar-width: none;
 	}
 
 	.buttercup-resolution {
-		scroll-snap-align: start;
+		scroll-snap-align: center;
 	}
 }
