@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "buttercup/resolutions-header",
+	"version": "1.0.0",
+	"title": "Resolutions Header",
+	"category": "widgets",
+	"icon": "star-filled",
+	"description": "A navy banner with a gold script title and a line of text.",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"textdomain": "buttercup",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"source": "html",
+			"selector": ".buttercup-resolutions-header__title",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"source": "html",
+			"selector": ".buttercup-resolutions-header__text",
+			"default": ""
+		}
+	}
+}
