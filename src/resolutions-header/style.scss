@@ -9,7 +9,7 @@
 	overflow: hidden;
 	padding: clamp(28px, 5vw, 48px) 24px;
 	margin-block-end: 40px;
-	background: #234a7e;
+	background: #234a80;
 	text-align: center;
 
 	// Gold dust drifting in from both sides, as on the postcard.
@@ -42,10 +42,10 @@
 	font-weight: 400;
 	line-height: 1.15;
 	text-wrap: balance;
-	background: linear-gradient(180deg, #f8df9a 20%, #e0a94a 85%);
+	background: linear-gradient(180deg, #ffea97 20%, #dbb06a 85%);
 	-webkit-background-clip: text;
 	background-clip: text;
-	color: #e9c06b;
+	color: #dbb06a;
 	-webkit-text-fill-color: transparent;
 }
 

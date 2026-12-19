@@ -8,8 +8,8 @@
 }
 
 .buttercup-resolutions {
-	--buttercup-resolutions-ink: #1e3f7a;
-	--buttercup-resolutions-gold: #e2bd6b;
+	--buttercup-resolutions-ink: #234a80;
+	--buttercup-resolutions-gold: #dbb06a;
 	--buttercup-resolutions-price: #92701f;
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -153,7 +153,7 @@
 	margin-top: 8px;
 	padding: 12px 26px;
 	border-radius: 3px;
-	background: var(--buttercup-resolutions-gold);
+	background: linear-gradient(180deg, #ffea97, var(--buttercup-resolutions-gold));
 	color: var(--buttercup-resolutions-ink);
 	font-size: 17px;
 	font-weight: 800;
