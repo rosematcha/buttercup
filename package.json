@@ -14,7 +14,7 @@
 		"LICENSE"
 	],
 	"scripts": {
-		"build": "wp-scripts build && wp-scripts build src/events-meta/index.js --output-path=build/events-meta",
+		"build": "wp-scripts build && wp-scripts build src/events-meta/index.js --output-path=build/events-meta && cp node_modules/pdfjs-dist/LICENSE build/pdfjs-LICENSE.txt",
 		"check-engines": "wp-scripts check-engines",
 		"check-licenses": "wp-scripts check-licenses",
 		"format": "wp-scripts format",
@@ -45,5 +45,8 @@
 	"homepage": "https://github.com/rosematcha/buttercup#readme",
 	"devDependencies": {
 		"@wordpress/scripts": "^31.4.0"
+	},
+	"dependencies": {
+		"pdfjs-dist": "^4.10.38"
 	}
 }

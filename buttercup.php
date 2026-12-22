@@ -146,6 +146,7 @@ function buttercup_blocks_init() {
 	register_block_type( __DIR__ . '/build/row-column' );
 	register_block_type( __DIR__ . '/build/timeline' );
 	register_block_type( __DIR__ . '/build/timeline-entry' );
+	register_block_type( __DIR__ . '/build/pdf-viewer' );
 	register_block_type( __DIR__ . '/build/resolutions' );
 	register_block_type( __DIR__ . '/build/resolutions-header' );
 	register_block_type( __DIR__ . '/build/resolution-studio' );

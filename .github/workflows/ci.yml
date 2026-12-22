@@ -110,6 +110,8 @@ jobs:
             build/events/index.asset.php
             build/events-meta/index.asset.php
             build/homepage-feed/index.asset.php
+            build/pdf-viewer/index.asset.php
+            build/pdf-viewer/view.asset.php
             build/row-column/index.asset.php
             build/resolution/index.asset.php
             build/resolution-studio/index.asset.php
