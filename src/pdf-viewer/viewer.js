@@ -153,6 +153,10 @@ export function mountViewer( root ) {
 	};
 
 	const start = async () => {
+		if ( root.dataset.buildUrl ) {
+			// eslint-disable-next-line camelcase, no-undef -- webpack's own name.
+			__webpack_public_path__ = root.dataset.buildUrl;
+		}
 		file = await openPdf(
 			root.querySelector( 'a' ).href,
 			controller.signal

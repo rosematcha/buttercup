@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
-- PDF Viewer block: shows a PDF as an open book with facing pages, or as one long scroll. Narrow screens get one page at a time, and a File block holding a PDF can be converted to it.
+- PDF Viewer block: shows a PDF as an open book with facing pages, or as one long scroll. Narrow screens get one page at a time, and a File block holding a PDF can be converted to it. Works with caching plugins that move scripts.
 - Resolutions Wall block: named columns of photo cards that flip on hover or tap to show the item, its price, a note, and a give button linking to one donation URL set on the wall. Cards without a photo show the postcard's empty bokeh backdrop, and on phones each studio is a swipeable row that runs to the screen edges.
 - Resolutions Header block: a navy banner with gold dust, a gold script title, and a line of text.
 

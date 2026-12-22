@@ -36,6 +36,7 @@ require_once BUTTERCUP_PLUGIN_DIR . '/includes/cache.php';
 require_once BUTTERCUP_PLUGIN_DIR . '/includes/images.php';
 require_once BUTTERCUP_PLUGIN_DIR . '/includes/homepage-feed.php';
 require_once BUTTERCUP_PLUGIN_DIR . '/includes/tag-showcase.php';
+require_once BUTTERCUP_PLUGIN_DIR . '/includes/pdf-viewer.php';
 require_once BUTTERCUP_PLUGIN_DIR . '/includes/resolutions.php';
 require_once BUTTERCUP_PLUGIN_DIR . '/includes/member-pages.php';
 require_once BUTTERCUP_PLUGIN_DIR . '/includes/rest.php';
@@ -146,7 +147,12 @@ function buttercup_blocks_init() {
 	register_block_type( __DIR__ . '/build/row-column' );
 	register_block_type( __DIR__ . '/build/timeline' );
 	register_block_type( __DIR__ . '/build/timeline-entry' );
-	register_block_type( __DIR__ . '/build/pdf-viewer' );
+	register_block_type(
+		__DIR__ . '/build/pdf-viewer',
+		array(
+			'render_callback' => 'buttercup_render_pdf_viewer',
+		)
+	);
 	register_block_type( __DIR__ . '/build/resolutions' );
 	register_block_type( __DIR__ . '/build/resolutions-header' );
 	register_block_type( __DIR__ . '/build/resolution-studio' );
